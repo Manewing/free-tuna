@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Source for the app icons: the tuna from free-tuna-logo.png, cropped. Render with rsvg-convert, see README. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
   <path fill="#e4573f" d="M0 0h512v512H0z"/>
-  <g transform="translate(40 76) scale(1.2)">
-    <path fill="#fffaf0" d="M66 58h50v10H66zM66 113h50v10H66zM66 168h50v10H66zM244 58h50v10h-50zM244 113h50v10h-50zM244 168h50v10h-50z"/>
-    <g fill="#fff6e6"><rect x="40" y="44" width="46" height="38" rx="19"/><rect x="40" y="99" width="46" height="38" rx="19"/><rect x="40" y="154" width="46" height="38" rx="19"/><rect x="274" y="44" width="46" height="38" rx="19"/><rect x="274" y="99" width="46" height="38" rx="19"/><rect x="274" y="154" width="46" height="38" rx="19"/></g>
-    <path fill="#4a2419" d="M136 250h88l6 120H130z"/>
-    <path fill="#d9a861" d="M100 38Q98 16 122 20Q152 28 180 12Q208 28 238 20Q262 16 260 38L254 190Q250 222 224 250H136Q110 222 106 190Z"/>
-    <path fill="#efc98d" d="M100 32Q98 10 122 14Q152 22 180 6Q208 22 238 14Q262 10 260 32L254 184Q250 216 224 244H136Q110 216 106 184Z"/>
-    <g fill="#4a2419"><circle cx="130" cy="63" r="11"/><circle cx="130" cy="118" r="11"/><circle cx="130" cy="173" r="11"/><circle cx="230" cy="63" r="11"/><circle cx="230" cy="118" r="11"/><circle cx="230" cy="173" r="11"/></g>
-    <path fill="#fffaf0" d="M132 242h96v12h-96z"/>
-  </g>
+  <image xlink:href="free-tuna-logo.png" width="1254" height="1254" transform="scale(.66) translate(-227 -22)"/>
 </svg>
