@@ -1,4 +1,4 @@
-# Guitar tuner
+# Free Tuna - A Guitar Tuner
 
 ### ▶ [Open the tuner: manewing.github.io/free-tuna](https://manewing.github.io/free-tuna/)
 
