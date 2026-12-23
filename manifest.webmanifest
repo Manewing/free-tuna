@@ -1,7 +1,7 @@
 {
   "name": "Guitar tuner",
   "short_name": "Tuner",
-  "description": "A guitar tuner that listens through the microphone and works offline.",
+  "description": "A guitar, bass and ukulele tuner that listens through the microphone and works offline.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

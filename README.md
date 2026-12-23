@@ -1,26 +1,40 @@
 # Guitar tuner
 
-A guitar tuner that runs in the browser, installs like an app and works offline. Pluck a string and turn the peg until the whole page changes from red to green.
+### ▶ [Open the tuner: manewing.github.io/free-tuna](https://manewing.github.io/free-tuna/)
+
+A free tuner for **guitar, bass and ukulele** that runs in the browser, installs like an app and works offline. Pluck a string and turn the peg until the whole page changes from red to green.
+
+[![Three phone screens: a red page showing the D string 24 cents too low, a green page showing it in tune, and the illustrated install guide](docs/screenshots.png)](https://manewing.github.io/free-tuna/)
 
 - Finds the string by itself, or tap a peg to lock one
-- Nine tunings (standard, drop D, DADGAD, open G and more) plus a chromatic mode
+- Common tunings for each instrument, such as drop D, DADGAD, open G and low G ukulele, plus a chromatic mode
 - Plays reference notes for tuning by ear
 - Adjustable A4 reference, 430 to 450 Hz
 - No accounts, ads or tracking. Sound is measured on the device and never recorded or sent anywhere
 
+![Three phone screens: the bass with four pegs in a row, the ukulele with two pegs on each side, and the guitar in dark mode](docs/instruments.png)
+
 ## Install it on your phone
+
+Open **<https://manewing.github.io/free-tuna/>**. On the first visit, the tuner shows these steps with pictures for your device. Tick **Do not show again** to hide them, and tap **Install** at the top to bring them back.
 
 **iPhone and iPad**
 
-1. Open the tuner's link in Safari.
-2. Tap Share, then **Add to Home Screen**.
-3. Open it once from the new icon while you are still online, and allow the microphone.
+1. In Safari, tap **⋯** next to the address, then **Share**. On older versions, Share is already in the bar.
+2. Scroll down and tap **Add to Home Screen**.
+3. Leave **Open as Web App** on and tap **Add**.
+4. Open Tuner from the new icon while you are still online, and allow the microphone.
 
 **Android**
 
-1. Open the link in Chrome.
-2. Tap **Install**, or choose **Add to Home screen** from the menu.
-3. Open it and allow the microphone.
+1. In Chrome, tap **Install now** in the guide. If it is not there, tap **⋮**, then **Add to Home screen**, then **Install**.
+2. Open Tuner while you are still online, and allow the microphone.
+
+**Computer**
+
+- Chrome or Edge: click the install icon at the end of the address bar.
+- Safari on a Mac: choose File → **Add to Dock**.
+- Firefox: bookmark the page. It also works offline after the first visit.
 
 After that it works without internet. The phone may ask for the microphone again from time to time.
 
@@ -48,9 +62,12 @@ Then open <http://localhost:8000>. Browsers treat `localhost` as secure, so the 
 | `sw.js` | Service worker that stores the files on the device for offline use |
 | `manifest.webmanifest` | Name, colours and icons for the installed app |
 | `icons/` | App icons, rendered from `icon.svg` |
+| `docs/` | Screenshots for this page |
 | `fonts/` | The Gabarito font, bundled so nothing loads from other servers |
 
 Pitch detection uses a normalised square difference function, based on the McLeod pitch method. See `detect()` in `index.html`.
+
+**Adding an instrument or tuning:** edit the `INSTRUMENTS` list in `index.html`. Notes are MIDI numbers, so 40 is the guitar's low E.
 
 **Releasing changes:** installed copies open from the device and update in the background, so users see a new version the second time they open the app online. If you add or rename a file, update the `FILES` list in `sw.js` and raise the number in `CACHE`.
 

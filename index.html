@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guitar tuner</title>
-<meta name="description" content="A free guitar tuner that listens through the microphone and works offline. Pluck a string and turn the peg until the page turns green.">
+<meta name="description" content="A free guitar, bass and ukulele tuner that listens through the microphone and works offline. Pluck a string and turn the peg until the page turns green.">
 <meta name="theme-color" content="#e4573f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#34100c" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,10 +21,10 @@
 <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(fonts/gabarito-latin.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:#e4573f;--ink:#1d0f0c;--on:#fff6e6;--pearl:#fff6e6;--maple:#efc98d;--maple2:#d9a861;--wood:#4a2419;--steel:#fffaf0}
+:root{color-scheme:light dark;--bg:#e4573f;--ink:#1d0f0c;--on:#fff6e6;--pearl:#fff6e6;--maple:#efc98d;--maple2:#d9a861;--wood:#4a2419;--steel:#fffaf0;--card:#fff6e6;--well:#f0dcc0}
 :root.ok{--bg:#8edcc2;--on:#effff8;--pearl:#effff8}
 @media (prefers-color-scheme:dark){
-  :root{--bg:#34100c;--ink:#fbe9d3;--on:#34100c;--pearl:#5c231b;--maple:#b98a4c;--maple2:#94682f;--wood:#1d0806;--steel:#e9ddcb}
+  :root{--bg:#34100c;--ink:#fbe9d3;--on:#34100c;--pearl:#5c231b;--maple:#b98a4c;--maple2:#94682f;--wood:#1d0806;--steel:#e9ddcb;--card:#4a1a12;--well:#34100c}
   :root.ok{--bg:#0b4537;--on:#0b4537;--pearl:#17685a}
 }
 *{box-sizing:border-box;min-width:0}
@@ -40,17 +40,22 @@ button,select{font:inherit;color:inherit;border:0;border-radius:12px;min-height:
 main{min-height:100%;max-width:1080px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));display:grid;grid-template:"top" auto "dial" auto "head" 1fr/minmax(0,1fr)}
 header{grid-area:top;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 h1{margin:0 auto 0 0;font-size:22px;line-height:1.05;font-weight:800}
+.inst{display:flex;background:var(--pearl);border-radius:12px}
+.inst button{background:none;padding:0 13px;font-weight:700}
+.inst [aria-pressed=true]{background:var(--ink);color:var(--on)}
+@media (max-width:900px){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.inst{margin-right:auto}}
 #install{background:var(--pearl);padding:0 16px;font-weight:700}
 .set{display:flex;gap:8px;align-items:center}
 select{background:var(--pearl);padding:0 10px;font-size:16px;max-width:190px}
 .a4{display:flex;align-items:center;background:var(--pearl);border-radius:12px}
-@media (max-width:480px){.set{width:100%}.set select{flex:1;max-width:none}}
+@media (max-width:480px){.inst{flex:1}.inst button{flex:1;padding:0 4px}.set{width:100%}.set select{flex:1;max-width:none}}
 .a4 button{background:none;width:36px;font-size:20px;font-weight:700}
 .a4 output{font-variant-numeric:tabular-nums;width:4.4em;text-align:center}
 </style>
 <main>
 <header>
-  <h1>Guitar tuner</h1>
+  <h1 id="title">Guitar tuner</h1>
+  <div class="inst" id="inst" role="group" aria-label="Instrument"></div>
   <button id="install" hidden>Install</button>
   <div class="set">
     <select id="tuning" aria-label="Tuning"></select>
@@ -91,6 +96,7 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 .head{grid-area:head;position:relative;width:min(100%,430px);aspect-ratio:360/300;margin:12px auto 0;align-self:end}
 .head svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wood{fill:var(--maple)}#wood :first-child{fill:var(--maple2)}#wood .grain{fill:none;stroke:var(--maple2);stroke-width:1.5}
 #strs path{fill:none;stroke:var(--steel)}
 #strs .on{stroke:var(--ink);animation:buzz .07s linear infinite alternate}
 @keyframes buzz{from{transform:translateX(-.9px)}to{transform:translateX(.9px)}}
@@ -107,10 +113,7 @@ button:disabled{opacity:.45;cursor:default}
 </style>
 <section class="head" aria-label="Strings">
   <svg viewBox="0 0 360 300" aria-hidden="true">
-    <g fill="var(--steel)"><path d="M50 66h70v8H50zM50 121h70v8H50zM50 176h70v8H50zM240 66h70v8h-70zM240 121h70v8h-70zM240 176h70v8h-70z"/></g>
-    <path fill="var(--maple2)" d="M100 38Q98 16 122 20Q152 28 180 12Q208 28 238 20Q262 16 260 38L254 190Q250 222 224 250H136Q110 222 106 190Z"/>
-    <path fill="var(--maple)" d="M100 32Q98 10 122 14Q152 22 180 6Q208 22 238 14Q262 10 260 32L254 184Q250 216 224 244H136Q110 216 106 184Z"/>
-    <path fill="none" stroke="var(--maple2)" stroke-width="1.5" d="M150 24Q142 110 152 238M205 24Q214 120 202 238M180 14Q176 60 180 90"/>
+    <g id="shafts" fill="var(--steel)"></g><g id="wood"></g>
     <path fill="var(--wood)" d="M136 256H224L227 300H133Z"/>
     <path fill="var(--steel)" d="M134 246h92v10h-92z"/>
     <g id="posts" fill="var(--wood)"></g><g id="strs"></g>
@@ -119,10 +122,81 @@ button:disabled{opacity:.45;cursor:default}
 </section>
 </main>
 
+<style>
+#guide{width:min(100% - 24px,440px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--card);color:var(--ink);overflow:hidden}
+#guide[open]{display:flex;flex-direction:column}
+#guide::backdrop{background:#1d0806b3}
+html:has(#guide[open]){overflow:hidden}
+#guide [hidden]{display:none}
+.gtop{padding:20px 18px 12px}
+.gtop h2{margin:0;font-size:24px;line-height:1.1;font-weight:800;outline:none}
+.gtop p{margin:4px 0 12px}
+.os{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--well)}
+.os button{flex:1;background:none;font-weight:700}
+.os [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.gsteps{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 14px}
+.gsteps ol,.gsteps ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:n}
+.gsteps li{position:relative;display:grid;grid-template-columns:148px 1fr;gap:14px;align-items:center}
+.gsteps li p{margin:0;line-height:1.3}
+.gsteps ol li::before{counter-increment:n;content:counter(n);position:absolute;left:-7px;top:-5px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 3px var(--card);background:var(--ink);color:var(--card);font-weight:800;font-size:15px}
+.gsteps small{display:block;margin-top:4px;font-size:14px;opacity:.8}
+#now button{width:100%;min-height:50px;background:#8edcc2;color:#1d0f0c;font-weight:800;font-size:17px}
+#now p{margin:12px 0 14px}
+.gend{padding:6px 18px calc(14px + env(safe-area-inset-bottom));text-align:center;border-top:2px solid var(--well)}
+.gend button{width:100%;min-height:50px;background:var(--ink);color:var(--card);font-weight:700;font-size:17px}
+.gend p{margin:8px 0 0;font-size:14px}
+.gend label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin-bottom:6px;font-weight:700;cursor:pointer}
+.gend input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.pic{display:block;width:148px;border-radius:16px;background:#efc98d;font-size:10.5px;font-weight:700}
+.pic text{fill:#1d0f0c}.pic .m,.pic .c,.pic .e{text-anchor:middle}
+.pic .c{fill:#fffaf0;font-size:9.5px}.pic .e{font-size:40px;font-weight:800}
+.pic .k{fill:#1d0f0c}.pic .r{fill:#e4573f}.pic .s{fill:#fffaf0}.pic .g{fill:#dccbb5}.pic .w{fill:#4a2419}.pic .a{fill:#8a5a45}
+.pic .h{fill:#8edcc2;stroke:#1d0f0c;stroke-width:2;animation:tap 1.6s ease-in-out infinite}
+.key{width:1.5em;height:1.5em;margin:-.2em 0;vertical-align:-.25em}.key circle{fill:#8edcc2;stroke:#1d0f0c;stroke-width:1.8}.key path{stroke:#1d0f0c;stroke-width:3;stroke-linecap:round}
+@keyframes tap{50%{fill:#d3fff0}}
+@media (max-height:720px){.gend p{display:none}}
+@media (max-height:560px){#guide[open]{display:block;overflow-y:auto}}
+@media (max-width:350px){.gsteps li{grid-template-columns:120px 1fr;gap:10px;align-items:start}.pic{width:120px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 14 14"><path fill="none" stroke="#1d0f0c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 5.5H2.5V13h9V5.5h-2M7 9V1.2M4.5 3.5L7 1l2.5 2.5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 14 14"><path fill="none" stroke="#1d0f0c" stroke-width="1.6" stroke-linecap="round" d="M3.5 1h7A2.5 2.5 0 0 1 13 3.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 1 10.5v-7A2.5 2.5 0 0 1 3.5 1zM7 4v6M4 7h6"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 14 14"><path fill="none" stroke="#1d0f0c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 2H1.5v8h11V8M4.5 12.5h5M10 1v5M7.8 4L10 6.2 12.2 4"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#e4573f"/><path stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round" d="M5 7h14M5 10.5h14M5 14h14"/><path fill="#4a2419" d="M9.6 17h4.8l.3 7H9.3z"/><path fill="#efc98d" d="M7.5 5Q7.5 3.8 9 4.1 10.6 4.5 12 3.6q1.4.9 3 .5 1.5-.3 1.5.9l-.3 9.5q-.2 2-1.7 3.5h-5q-1.5-1.5-1.7-3.5z"/><path fill="#fffaf0" d="M9.3 17.5h5.4v1.2H9.3z"/></symbol>
+</svg>
+<dialog id="guide" aria-labelledby="gtitle">
+  <div class="gtop">
+    <h2 id="gtitle" tabindex="-1" autofocus>Install the tuner</h2>
+    <p>Works like an app, even without internet.</p>
+    <div class="os" role="group" aria-label="Your device"><button data-os="ios">iPhone</button><button data-os="android">Android</button><button data-os="computer">Computer</button></div>
+  </div>
+  <div class="gsteps">
+    <div id="now" hidden><button>Install now</button><p>Or follow these steps:</p></div>
+    <ol data-for="ios" hidden>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="-20" width="104" height="122" rx="16"/><rect class="r" x="27" y="-20" width="94" height="117" rx="11"/><rect class="s" x="46" y="10" width="72" height="46" rx="10"/><rect class="h" x="50" y="14" width="64" height="20" rx="7"/><use href="#i-share" x="55" y="17" width="14" height="14"/><text x="75" y="28">Share</text><rect class="g" x="57" y="40" width="10" height="10" rx="3"/><rect class="g" x="74" y="43" width="30" height="4" rx="2"/><rect class="s" x="32" y="66" width="62" height="22" rx="11"/><rect class="g" x="43" y="75" width="38" height="4" rx="2"/><circle class="h" cx="108" cy="77" r="11"/><circle class="k" cx="103.5" cy="77" r="1.7"/><circle class="k" cx="108" cy="77" r="1.7"/><circle class="k" cx="112.5" cy="77" r="1.7"/></svg><p>In <b>Safari</b>, tap <svg class="key" viewBox="0 0 22 22" role="img" aria-label="the button with three dots"><circle cx="11" cy="11" r="10"/><path d="M5.8 11h.01M11 11h.01M16.2 11h.01"/></svg> next to the address, then <b>Share</b>.<small>Older iPhones: Share is already in the bar.</small></p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="-20" width="104" height="122" rx="16"/><rect class="r" x="27" y="-20" width="94" height="117" rx="11"/><rect class="s" x="27" y="6" width="94" height="91" rx="11"/><rect class="g" x="64" y="11" width="20" height="3" rx="1.5"/><rect class="g" x="36" y="21" width="10" height="10" rx="3"/><rect class="g" x="53" y="24" width="44" height="4" rx="2"/><rect class="h" x="8" y="37" width="132" height="28" rx="9"/><use href="#i-add" x="15" y="44" width="14" height="14"/><text x="35" y="55">Add to Home Screen</text><rect class="g" x="36" y="71" width="10" height="10" rx="3"/><rect class="g" x="53" y="74" width="44" height="4" rx="2"/><rect class="g" x="36" y="85" width="10" height="10" rx="3"/><rect class="g" x="53" y="88" width="30" height="4" rx="2"/></svg><p>Scroll down and tap <b>Add to Home Screen</b>.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="-20" width="104" height="122" rx="16"/><rect class="r" x="27" y="-20" width="94" height="117" rx="11"/><rect class="s" x="27" y="6" width="94" height="91" rx="11"/><rect class="g" x="36" y="18" width="30" height="4" rx="2"/><rect class="h" x="92" y="9" width="42" height="22" rx="11"/><text class="m" x="113" y="24">Add</text><use href="#i-app" x="36" y="38" width="24" height="24"/><rect class="g" x="68" y="43" width="40" height="4" rx="2"/><rect class="g" x="68" y="53" width="26" height="4" rx="2"/><rect class="g" x="36" y="78" width="42" height="4" rx="2"/><rect class="h" x="88" y="72" width="26" height="15" rx="7.5"/><circle class="k" cx="106.5" cy="79.5" r="4.5"/></svg><p>Leave <b>Open as Web App</b> on, then tap <b>Add</b>.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="6" width="104" height="122" rx="16"/><rect class="w" x="27" y="11" width="94" height="117" rx="11"/><rect class="a" x="35" y="20" width="18" height="18" rx="5"/><rect class="a" x="65" y="20" width="18" height="18" rx="5"/><rect class="a" x="95" y="20" width="18" height="18" rx="5"/><rect class="a" x="35" y="52" width="18" height="18" rx="5"/><rect class="a" x="95" y="52" width="18" height="18" rx="5"/><rect class="a" x="35" y="82" width="18" height="18" rx="5"/><rect class="a" x="95" y="82" width="18" height="18" rx="5"/><rect class="h" x="55" y="42" width="38" height="38" rx="11"/><use href="#i-app" x="59" y="46" width="30" height="30"/><text class="c" x="74" y="90">Tuner</text></svg><p>Open <b>Tuner</b> while you are still online and allow the mic. After that it works offline.</p></li>
+    </ol>
+    <ol data-for="android" hidden>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="6" width="104" height="122" rx="16"/><rect class="r" x="27" y="11" width="94" height="117" rx="11"/><path class="s" d="M27 38V22a11 11 0 0 1 11-11h72a11 11 0 0 1 11 11v16z"/><rect class="g" x="34" y="17" width="58" height="15" rx="7.5"/><circle class="h" cx="108" cy="24.5" r="11"/><circle class="k" cx="108" cy="20.0" r="1.7"/><circle class="k" cx="108" cy="24.5" r="1.7"/><circle class="k" cx="108" cy="29.0" r="1.7"/><text class="e" x="74" y="84">E</text></svg><p>In <b>Chrome</b>, tap <svg class="key" viewBox="0 0 22 22" role="img" aria-label="the button with three dots"><circle cx="11" cy="11" r="10"/><path d="M11 5.8v.01M11 11v.01M11 16.2v.01"/></svg> at the top right.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="6" width="104" height="122" rx="16"/><rect class="r" x="27" y="11" width="94" height="117" rx="11"/><rect class="s" x="46" y="15" width="70" height="88" rx="8"/><rect class="g" x="55" y="24" width="40" height="4" rx="2"/><rect class="g" x="55" y="35" width="30" height="4" rx="2"/><rect class="h" x="8" y="45" width="132" height="28" rx="9"/><use href="#i-add" x="15" y="52" width="14" height="14"/><text x="35" y="63">Add to Home screen</text><rect class="g" x="55" y="82" width="44" height="4" rx="2"/><rect class="g" x="55" y="93" width="28" height="4" rx="2"/></svg><p>Tap <b>Add to Home screen</b>.<small>It may also be called Install app.</small></p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="6" width="104" height="122" rx="16"/><rect class="r" x="27" y="11" width="94" height="117" rx="11"/><rect class="s" x="33" y="26" width="82" height="66" rx="11"/><use href="#i-app" x="41" y="34" width="22" height="22"/><rect class="g" x="70" y="38" width="36" height="4" rx="2"/><rect class="g" x="70" y="48" width="24" height="4" rx="2"/><rect class="g" x="42" y="76" width="20" height="4" rx="2"/><rect class="h" x="74" y="66" width="54" height="23" rx="11.5"/><text class="m" x="101" y="81.5">Install</text></svg><p>Tap <b>Install</b>.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="22" y="6" width="104" height="122" rx="16"/><rect class="w" x="27" y="11" width="94" height="117" rx="11"/><rect class="a" x="35" y="20" width="18" height="18" rx="5"/><rect class="a" x="65" y="20" width="18" height="18" rx="5"/><rect class="a" x="95" y="20" width="18" height="18" rx="5"/><rect class="a" x="35" y="52" width="18" height="18" rx="5"/><rect class="a" x="95" y="52" width="18" height="18" rx="5"/><rect class="a" x="35" y="82" width="18" height="18" rx="5"/><rect class="a" x="95" y="82" width="18" height="18" rx="5"/><rect class="h" x="55" y="42" width="38" height="38" rx="11"/><use href="#i-app" x="59" y="46" width="30" height="30"/><text class="c" x="74" y="90">Tuner</text></svg><p>Open <b>Tuner</b> while you are still online and allow the mic. After that it works offline.</p></li>
+    </ol>
+    <ul data-for="computer" hidden>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="8" y="10" width="132" height="110" rx="10"/><rect class="r" x="12" y="14" width="124" height="106" rx="7"/><path class="s" d="M12 40V21a7 7 0 0 1 7-7h110a7 7 0 0 1 7 7v19z"/><rect class="g" x="20" y="19" width="88" height="16" rx="8"/><circle class="h" cx="122" cy="27" r="11"/><use href="#i-pc" x="115" y="20" width="14" height="14"/><text class="e" x="74" y="90">E</text></svg><p><b>Chrome or Edge:</b> click the install icon at the end of the address bar.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="s" x="0" y="0" width="148" height="20"/><circle class="k" cx="14" cy="10" r="4"/><rect class="g" x="25" y="8" width="24" height="4" rx="2"/><rect class="h" x="56" y="2" width="28" height="16" rx="5"/><text class="m" x="70" y="14">File</text><rect class="g" x="91" y="8" width="18" height="4" rx="2"/><rect class="g" x="116" y="8" width="18" height="4" rx="2"/><rect class="s" x="40" y="24" width="92" height="76" rx="8"/><rect class="g" x="50" y="33" width="46" height="4" rx="2"/><rect class="g" x="50" y="44" width="34" height="4" rx="2"/><rect class="h" x="8" y="54" width="132" height="28" rx="9"/><use href="#i-add" x="15" y="61" width="14" height="14"/><text x="35" y="72">Add to Dock…</text><rect class="g" x="50" y="90" width="40" height="4" rx="2"/></svg><p><b>Safari on a Mac:</b> open the File menu and choose <b>Add to Dock</b>.</p></li>
+      <li><svg class="pic" viewBox="0 0 148 108" aria-hidden="true"><rect class="k" x="8" y="10" width="132" height="110" rx="10"/><rect class="r" x="12" y="14" width="124" height="106" rx="7"/><path class="s" d="M12 40V21a7 7 0 0 1 7-7h110a7 7 0 0 1 7 7v19z"/><rect class="g" x="20" y="19" width="88" height="16" rx="8"/><circle class="h" cx="122" cy="27" r="11"/><path class="k" d="M122 19.5l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z"/><text class="e" x="74" y="90">E</text></svg><p><b>Firefox:</b> just bookmark this page. It also works offline after your first visit.</p></li>
+    </ul>
+  </div>
+  <div class="gend"><label><input type="checkbox" id="never"> Do not show again</label><button id="gclose">Got it</button><p>You can always open this with Install at the top.</p></div>
+</dialog>
+
 <script>
-/* Pitch detection: normalised square difference (McLeod). Returns Hz or 0. */
-function detect(x, sr) {
-  const n = x.length, L = Math.min(n >> 1, Math.floor(sr / 55)), W = n - L, r = detect.r && detect.r.length === L + 1 ? detect.r : (detect.r = new Float32Array(L + 1));
+/* Pitch detection: normalised square difference (McLeod). low = lowest note to look for. Returns Hz or 0. */
+function detect(x, sr, low = 55) {
+  const n = x.length, L = Math.min(n >> 1, Math.floor(sr / low)), W = n - L, r = detect.r && detect.r.length === L + 1 ? detect.r : (detect.r = new Float32Array(L + 1));
   let mean = 0, e = 0;
   for (let i = 0; i < n; i++) mean += x[i];
   mean /= n;
@@ -155,32 +229,56 @@ function detect(x, sr) {
 {
 const $ = id => document.getElementById(id), root = document.documentElement;
 const NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-const TUNINGS = [
-  ['Standard', [40,45,50,55,59,64]],
-  ['Drop D', [38,45,50,55,59,64]],
-  ['Half step down', [39,44,49,54,58,63]],
-  ['Whole step down', [38,43,48,53,57,62]],
-  ['Drop C', [36,43,48,53,57,62]],
-  ['DADGAD', [38,45,50,55,57,62]],
-  ['Open G', [38,43,50,55,59,62]],
-  ['Open D', [38,45,50,54,57,62]],
-  ['Open E', [40,47,52,56,59,64]],
-  ['Chromatic', null]
+const HEAD = 'M100 32Q98 10 122 14Q152 22 180 6Q208 22 238 14Q262 10 260 32L254 184Q250 216 224 244H136Q110 216 106 184Z';
+/* Strings are listed as they sit on the neck, left to right. pegs: [side, y], side 0 = left. low: lowest pitch to listen for, in Hz. */
+const INSTRUMENTS = [
+  { name: 'Guitar', low: 55, gauge: [3.4, .42], head: HEAD, grain: 'M150 24Q142 110 152 238M205 24Q214 120 202 238M180 14Q176 60 180 90',
+    pegs: [[0,180],[0,125],[0,70],[1,70],[1,125],[1,180]],
+    tunings: [
+      ['Standard', [40,45,50,55,59,64]],
+      ['Drop D', [38,45,50,55,59,64]],
+      ['Half step down', [39,44,49,54,58,63]],
+      ['Whole step down', [38,43,48,53,57,62]],
+      ['Drop C', [36,43,48,53,57,62]],
+      ['DADGAD', [38,45,50,55,57,62]],
+      ['Open G', [38,43,50,55,59,62]],
+      ['Open D', [38,45,50,54,57,62]],
+      ['Open E', [40,47,52,56,59,64]],
+      ['Chromatic', null]
+    ] },
+  { name: 'Bass', low: 28, gauge: [4.8, .7], head: 'M136 244Q110 226 106 196L99 38Q99 10 130 8Q178 2 204 24Q222 42 206 66Q194 88 210 112Q228 142 226 196L224 244Z', grain: 'M150 22Q142 110 152 238M186 60Q182 150 196 238',
+    pegs: [[0,204],[0,152],[0,100],[0,48]],
+    tunings: [
+      ['Standard', [28,33,38,43]],
+      ['Drop D', [26,33,38,43]],
+      ['Half step down', [27,32,37,42]],
+      ['Whole step down', [26,31,36,41]],
+      ['Chromatic', null]
+    ] },
+  { name: 'Ukulele', low: 90, gauge: [2.4, 0], head: HEAD, grain: 'M150 24Q142 110 152 238M205 24Q214 120 202 238M180 14Q176 60 180 90',
+    pegs: [[0,160],[0,85],[1,85],[1,160]],
+    tunings: [
+      ['Standard', [67,60,64,69]],
+      ['Low G', [55,60,64,69]],
+      ['D tuning', [69,62,66,71]],
+      ['Baritone', [50,55,59,64]],
+      ['Chromatic', null]
+    ] }
 ];
-const POS = [[0,180],[0,125],[0,70],[1,70],[1,125],[1,180]];   // side, y for strings 6..1
+const COUNT = { 4: 'four', 6: 'six' };
 const IN = 5, OUT = 8;                                         // cents to enter / leave "in tune"
 
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem('tuner') || '{}') || {}; } catch {}
-let tun = TUNINGS[saved.t] ? saved.t : 0, a4 = saved.a >= 430 && saved.a <= 450 ? saved.a : 440;
+let ins = INSTRUMENTS[saved.i] ? saved.i : 0, tun = INSTRUMENTS[ins].tunings[saved.t] ? saved.t : 0, a4 = saved.a >= 430 && saved.a <= 450 ? saved.a : 440;
 let lock = -1, cur = -1, done = new Set(), ctx, an, src, stream, buf, on = false, busy = false;
 let hist = [], shown = null, good = 0, ok = false, lastHit = 0, lastRun = 0, muteTill = 0, cand = -1, candN = 0, voice, wake;
 
-const strings = () => TUNINGS[tun][1];
+const inst = () => INSTRUMENTS[ins], strings = () => inst().tunings[tun][1];
 const name = m => NAMES[((m % 12) + 12) % 12], oct = m => Math.floor(m / 12) - 1;
 const hz = m => a4 * 2 ** ((m - 69) / 12), midi = f => 69 + 12 * Math.log2(f / a4);
 const text = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
-const save = () => { try { localStorage.setItem('tuner', JSON.stringify({ t: tun, a: a4 })); } catch {} };
+const save = () => { try { localStorage.setItem('tuner', JSON.stringify({ i: ins, t: tun, a: a4 })); } catch {} };
 
 /* ---------- drawing ---------- */
 const pt = (c, r) => { const a = c * 1.2 * Math.PI / 180; return [180 + r * Math.sin(a), 200 - r * Math.cos(a)].map(v => v.toFixed(1)); };
@@ -192,25 +290,35 @@ for (let c = -50; c <= 50; c += 5) {
   if (big) { const [x, y] = pt(c, 182); tk += `<text x="${x}" y="${y}">${c > 0 ? '+' + c : c < 0 ? '−' + -c : 0}</text>`; }
 }
 $('ticks').innerHTML = tk;
-$('tuning').innerHTML = TUNINGS.map((t, i) => `<option value="${i}">${t[0]}</option>`).join('');
-$('posts').innerHTML = POS.map(([s, y]) => `<circle cx="${s ? 232 : 128}" cy="${y}" r="9"/>`).join('');
-$('strs').innerHTML = POS.map(([s, y], i) => { const x = 145 + 14 * i; return `<path stroke-width="${3.4 - i * .42}" d="M${s ? 232 : 128} ${y}L${x} 248L${x + (i - 2.5) * .6} 300"/>`; }).join('');
-$('pegs').innerHTML = POS.map(([s, y], i) => `<button data-i="${i}" style="left:${(s ? 314 : 46) / 3.6}%;top:${y / 3}%"></button>`).join('');
-const pegs = [...$('pegs').children], strs = [...$('strs').children];
+$('inst').innerHTML = INSTRUMENTS.map((x, i) => `<button data-n="${i}">${x.name}</button>`).join('');
+let pegs, strs;
+function headDraw() {
+  const { name: label, tunings, pegs: P, head, grain, gauge } = inst(), gap = P.length > 4 ? 14 : 21, mid = (P.length - 1) / 2;
+  text('title', label + ' tuner');
+  for (const b of $('inst').children) b.setAttribute('aria-pressed', +b.dataset.n === ins);
+  $('tuning').innerHTML = tunings.map((t, i) => `<option value="${i}">${t[0]}</option>`).join('');
+  $('tuning').value = tun;
+  $('wood').innerHTML = `<path transform="translate(0 6)" d="${head}"/><path d="${head}"/><path class="grain" d="${grain}"/>`;
+  $('shafts').innerHTML = P.map(([s, y]) => `<path d="M${s ? 240 : 50} ${y - 4}h70v8h-70z"/>`).join('');
+  $('posts').innerHTML = P.map(([s, y]) => `<circle cx="${s ? 232 : 128}" cy="${y}" r="9"/>`).join('');
+  $('strs').innerHTML = P.map(([s, y], i) => { const x = 180 + gap * (i - mid); return `<path stroke-width="${gauge[0] - i * gauge[1]}" d="M${s ? 232 : 128} ${y}L${x} 248L${x + (i - mid) * .6} 300"/>`; }).join('');
+  $('pegs').innerHTML = P.map(([s, y], i) => `<button data-i="${i}" style="left:${(s ? 314 : 46) / 3.6}%;top:${y / 3}%"></button>`).join('');
+  pegs = [...$('pegs').children]; strs = [...$('strs').children];
+}
 
 function showNote(m) {
   $('note').textContent = m == null ? '–' : name(m);
   if (m != null) { const o = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); o.id = 'oct'; o.textContent = oct(m); $('note').append(o); }
 }
 function pegsDraw() {
-  const s = strings(), base = s || TUNINGS[0][1], buzz = shown != null || performance.now() < muteTill;
+  const s = strings(), base = s || inst().tunings[0][1], buzz = shown != null || performance.now() < muteTill;
   root.classList.toggle('chroma', !s);
   pegs.forEach((b, i) => {
     if (b.textContent !== name(base[i])) b.textContent = name(base[i]);
     b.disabled = !s;
     b.className = [i === cur && 'on', i === lock && 'lock', done.has(i) && 'done'].filter(Boolean).join(' ');
     b.setAttribute('aria-pressed', i === lock);
-    b.setAttribute('aria-label', `String ${6 - i}, ${name(base[i])}${done.has(i) ? ', in tune' : ''}`);
+    b.setAttribute('aria-label', `String ${base.length - i}, ${name(base[i])}${done.has(i) ? ', in tune' : ''}`);
     strs[i].setAttribute('class', i === cur && buzz && s ? 'on' : '');
   });
   $('play').disabled = !s;
@@ -225,10 +333,10 @@ function setOk(v) {
 function idle() {
   hist = []; shown = null; good = 0; setOk(false); $('dial').classList.remove('live');
   if (lock < 0 && !strings()) cur = -1;
-  const all = strings() && done.size === 6;
+  const all = strings() && done.size === strings().length;
   if (!strings()) showNote(null); else if (cur >= 0) showNote(strings()[cur]);
   if (on) {
-    text('say', all ? 'All six in tune' : lock >= 0 ? `Pluck the ${name(strings()[lock])} string` : 'Pluck a string');
+    text('say', all ? `All ${COUNT[done.size]} in tune` : lock >= 0 ? `Pluck the ${name(strings()[lock])} string` : 'Pluck a string');
     text('sub', all ? 'Check the first ones again, they drift as the neck settles.' : lock >= 0 ? 'Tap the peg again to go back to auto.' : strings() ? 'Finds the string by itself. Tap a peg to lock one.' : 'Any note, nearest semitone.');
   }
   pegsDraw();
@@ -274,7 +382,7 @@ function loop(now) {
   if (now - lastRun < 38 || now < muteTill) return;
   lastRun = now;
   an.getFloatTimeDomainData(buf);
-  const f = detect(buf, ctx.sampleRate);
+  const f = detect(buf, ctx.sampleRate, inst().low);
   if (f) { lastHit = now; hear(midi(f)); }
   else if (shown != null && now - lastHit > 1800) idle();
   else if (now - lastHit > 250) hist = [];
@@ -314,8 +422,9 @@ function pluck(i) {
   const s = strings(); if (!s) return;
   hush(); if (!on) session('playback');
   const c = audio(), f = hz(s[i]), sr = c.sampleRate, n = Math.floor(sr * 2.8), b = c.createBuffer(1, n, sr), d = b.getChannelData(0);
-  for (let k = 1; k <= 12 && k * f < 6000; k++) {          // exact harmonics, upper ones fade faster
-    const amp = Math.abs(Math.sin(k * Math.PI * .22)) / k, w = 2 * Math.PI * f * k / sr, dec = (.8 + k * .45) / sr;
+  for (let k = 1; k <= (f < 80 ? 24 : 12) && k * f < 6000; k++) {          // exact harmonics, upper ones fade faster
+    const amp = Math.abs(Math.sin(k * Math.PI * .22)) / (f < 80 ? Math.sqrt(k) : k),   // small speakers need the overtones of low notes
+      w = 2 * Math.PI * f * k / sr, dec = (.8 + k * .45) / sr;
     for (let j = 0; j < n; j++) d[j] += amp * Math.sin(w * j) * Math.exp(-j * dec);
   }
   let pk = 0; for (const v of d) pk = Math.max(pk, Math.abs(v));
@@ -323,7 +432,7 @@ function pluck(i) {
   const v = voice = c.createBufferSource(); v.buffer = b; v.connect(c.destination); v.start();
   cur = i; hist = []; shown = null; good = 0; setOk(false); $('dial').classList.remove('live'); needle(0);
   muteTill = performance.now() + (on ? 3000 : 2800);
-  showNote(s[i]); text('say', `Playing ${name(s[i])}${oct(s[i])}`); text('sub', `${f.toFixed(1)} Hz, string ${6 - i}. ${on ? 'Listening again when it fades.' : 'Match your string to it.'}`);
+  showNote(s[i]); text('say', `Playing ${name(s[i])}${oct(s[i])}`); text('sub', `${f.toFixed(1)} Hz, string ${s.length - i}. ${on ? 'Listening again when it fades.' : 'Match your string to it.'}`);
   pegsDraw();
   v.onended = () => { if (voice === v) { voice = null; muteTill = performance.now() + (on ? 150 : 0); on ? idle() : pegsDraw(); } };
 }
@@ -338,7 +447,10 @@ $('pegs').addEventListener('click', e => {
   hush(); lock = lock === i ? -1 : i; cur = i; idle();
 });
 const reset = () => { hush(); lock = cur = -1; done.clear(); showNote(null); save(); idle(); if (!on) { text('say', 'Ready to tune'); text('sub', strings() ? 'Start the mic and pluck a string, or tap a peg to hear its note.' : 'Start the mic and play any note.'); } };
-$('tuning').value = tun;
+$('inst').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || +b.dataset.n === ins) return;
+  ins = +b.dataset.n; tun = 0; headDraw(); reset();
+});
 $('tuning').addEventListener('change', e => { tun = +e.target.value; reset(); });
 const setA = d => { a4 = Math.max(430, Math.min(450, a4 + d)); $('a4').textContent = 'A = ' + a4; reset(); };
 $('a4down').addEventListener('click', () => setA(-1));
@@ -348,20 +460,33 @@ document.addEventListener('visibilitychange', () => {
   ctx.resume().catch(() => {});
   navigator.wakeLock?.request('screen').then(w => on ? wake = w : w.release()).catch(() => {});
 });
-$('a4').textContent = 'A = ' + a4; pegsDraw();
+$('a4').textContent = 'A = ' + a4; headDraw(); pegsDraw();
 
 /* ---------- install and offline ---------- */
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const iOS = navigator.standalone === false && navigator.maxTouchPoints > 1;   // no install prompt there, so explain the steps
-let prompt;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
-addEventListener('appinstalled', () => { $('install').hidden = true; });
-$('install').hidden = !iOS;
-$('install').addEventListener('click', () => {
-  if (prompt) { prompt.prompt(); prompt = null; $('install').hidden = true; return; }
-  if (on) stop();
-  text('say', 'Add to Home Screen'); text('sub', 'Tap Share (it may be under ⋯), then Add to Home Screen. Open the new icon once while online and it works offline from then on.');
+const canInstall = 'serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !installed;
+const ua = navigator.userAgent, guide = $('guide');
+const device = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'computer';   // iPads say they are Macs
+let prompt, os = device;
+function guideDraw() {
+  guide.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', b.dataset.os === os));
+  guide.querySelectorAll('[data-for]').forEach(l => l.hidden = l.dataset.for !== os);
+  $('now').hidden = !prompt || os !== device;      // Chrome and Edge can install directly, Safari cannot
+}
+function guideOpen() { if (!guide.showModal || guide.open) return; if (on) stop(); os = device; guideDraw(); guide.showModal(); guide.querySelector('.gsteps').scrollTop = 0; }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; guideDraw(); });
+addEventListener('appinstalled', () => { $('install').hidden = true; if (guide.open) guide.close(); });
+guide.addEventListener('click', e => {
+  const b = e.target.closest('[data-os]');
+  if (b) { os = b.dataset.os; guideDraw(); guide.querySelector('.gsteps').scrollTop = 0; }
+  else if (e.target === guide || e.target.id === 'gclose') guide.close();
 });
+guide.addEventListener('close', () => { try { $('never').checked ? localStorage.setItem('tuner-guide', 'hidden') : localStorage.removeItem('tuner-guide'); } catch {} });
+$('now').firstElementChild.addEventListener('click', () => { prompt?.prompt(); prompt = null; guideDraw(); });
+$('install').hidden = !canInstall;
+$('install').addEventListener('click', guideOpen);
+try { $('never').checked = localStorage.getItem('tuner-guide') === 'hidden'; } catch {}
+if (canInstall && !$('never').checked) guideOpen();
 if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable:', e));
   if (installed) navigator.storage?.persist?.().catch(() => {});
