@@ -1,6 +1,6 @@
 {
-  "name": "Guitar tuner",
-  "short_name": "Tuner",
+  "name": "Free Tuna",
+  "short_name": "Free Tuna",
   "description": "A guitar, bass and ukulele tuner that listens through the microphone and works offline.",
   "lang": "en",
   "start_url": "./",
@@ -12,7 +12,6 @@
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

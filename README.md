@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/logo.webp" width="340" alt="Free Tuna logo: a grinning tuna playing an electric guitar with a clip-on tuner on its headstock"></p>
+
 # Free Tuna - A Guitar Tuner
 
 ### ▶ [Open the tuner: manewing.github.io/free-tuna](https://manewing.github.io/free-tuna/)
@@ -23,12 +25,12 @@ Open **<https://manewing.github.io/free-tuna/>**. On the first visit, the tuner 
 1. In Safari, tap **⋯** next to the address, then **Share**. On older versions, Share is already in the bar.
 2. Scroll down and tap **Add to Home Screen**.
 3. Leave **Open as Web App** on and tap **Add**.
-4. Open Tuner from the new icon while you are still online, and allow the microphone.
+4. Open Free Tuna from the new icon while you are still online, and allow the microphone.
 
 **Android**
 
 1. In Chrome, tap **Install now** in the guide. If it is not there, tap **⋮**, then **Add to Home screen**, then **Install**.
-2. Open Tuner while you are still online, and allow the microphone.
+2. Open Free Tuna while you are still online, and allow the microphone.
 
 **Computer**
 
@@ -61,7 +63,7 @@ Then open <http://localhost:8000>. Browsers treat `localhost` as secure, so the 
 | `index.html` | The whole tuner: layout, drawing, pitch detection and reference notes |
 | `sw.js` | Service worker that stores the files on the device for offline use |
 | `manifest.webmanifest` | Name, colours and icons for the installed app |
-| `icons/` | App icons, rendered from `icon.svg` |
+| `icons/` | The logo, and the app icons rendered from it |
 | `docs/` | Screenshots for this page |
 | `fonts/` | The Gabarito font, bundled so nothing loads from other servers |
 
@@ -71,12 +73,14 @@ Pitch detection uses a normalised square difference function, based on the McLeo
 
 **Releasing changes:** installed copies open from the device and update in the background, so users see a new version the second time they open the app online. If you add or rename a file, update the `FILES` list in `sw.js` and raise the number in `CACHE`.
 
-**Changing the icon:** edit `icons/icon.svg`, then render it again with [librsvg](https://gitlab.gnome.org/GNOME/librsvg):
+**Changing the logo:** replace `icons/free-tuna-logo.png` and adjust the crop in `icons/icon.svg`. Then render the files again with [librsvg](https://gitlab.gnome.org/GNOME/librsvg) and [cwebp](https://developers.google.com/speed/webp/docs/cwebp). The picture in link previews, `icons/social.jpg`, is made by hand.
 
 ```sh
 rsvg-convert -w 192 -h 192 icons/icon.svg -o icons/icon-192.png
 rsvg-convert -w 512 -h 512 icons/icon.svg -o icons/icon-512.png
 rsvg-convert -w 180 -h 180 icons/icon.svg -o icons/apple-touch-icon.png
+rsvg-convert -w 64 -h 64 icons/icon.svg -o icons/favicon.png
+cwebp -resize 560 560 -q 76 -alpha_q 80 icons/free-tuna-logo.png -o icons/logo.webp
 ```
 
 ## License

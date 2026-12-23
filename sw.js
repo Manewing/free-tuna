@@ -5,12 +5,13 @@
 /* Offline support: everything is stored on first visit and served from the
    device afterwards. When online, each file is refreshed in the background,
    so a new release shows up the next time the tuner is opened. */
-const CACHE = 'guitar-tuner-v1';
+const CACHE = 'guitar-tuner-v2';
 const FILES = [
   './',
   'manifest.webmanifest',
   'fonts/gabarito-latin.woff2',
-  'icons/icon.svg',
+  'icons/logo.webp',
+  'icons/favicon.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png'
