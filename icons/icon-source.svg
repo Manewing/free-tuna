@@ -1,0 +1,5 @@
+<!-- Source for the app icons: the tuna from free-tuna-logo.png, cropped. Render with rsvg-convert, see README. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <path fill="#e4573f" d="M0 0h512v512H0z"/>
+  <image xlink:href="free-tuna-logo.png" width="1254" height="1254" transform="scale(.66) translate(-227 -22)"/>
+</svg>

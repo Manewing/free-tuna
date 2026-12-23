@@ -73,14 +73,19 @@ Pitch detection uses a normalised square difference function, based on the McLeo
 
 **Releasing changes:** installed copies open from the device and update in the background, so users see a new version the second time they open the app online. If you add or rename a file, update the `FILES` list in `sw.js` and raise the number in `CACHE`.
 
-**Changing the logo:** replace `icons/free-tuna-logo.png` and adjust the crop in `icons/icon.svg`. Then render the files again with [librsvg](https://gitlab.gnome.org/GNOME/librsvg) and [cwebp](https://developers.google.com/speed/webp/docs/cwebp). The picture in link previews, `icons/social.jpg`, is made by hand.
+**Changing the logo:** replace `icons/free-tuna-logo.png` and adjust the crop in `icons/icon-source.svg`. Then render the files again with [librsvg](https://gitlab.gnome.org/GNOME/librsvg) and [cwebp](https://developers.google.com/speed/webp/docs/cwebp). The picture in link previews, `icons/social.jpg`, is made by hand.
 
 ```sh
-rsvg-convert -w 192 -h 192 icons/icon.svg -o icons/icon-192.png
-rsvg-convert -w 512 -h 512 icons/icon.svg -o icons/icon-512.png
-rsvg-convert -w 180 -h 180 icons/icon.svg -o icons/apple-touch-icon.png
-rsvg-convert -w 64 -h 64 icons/icon.svg -o icons/favicon.png
+rsvg-convert -w 192 -h 192 icons/icon-source.svg -o icons/icon-192.png
+rsvg-convert -w 512 -h 512 icons/icon-source.svg -o icons/icon-512.png
+rsvg-convert -w 180 -h 180 icons/icon-source.svg -o icons/apple-touch-icon.png
+rsvg-convert -w 64 -h 64 icons/icon-source.svg -o icons/favicon.png
 cwebp -resize 560 560 -q 76 -alpha_q 80 icons/free-tuna-logo.png -o icons/logo.webp
+
+# icon.svg is the favicon: the same picture embedded in an SVG
+cwebp -resize 256 256 -q 82 icons/icon-512.png -o favicon.webp
+printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><image width="256" height="256" href="data:image/webp;base64,%s"/></svg>\n' "$(base64 < favicon.webp | tr -d '\n')" > icons/icon.svg
+rm favicon.webp
 ```
 
 ## License
